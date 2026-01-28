@@ -1,0 +1,311 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>વાસ્તુ પૂજન આમંત્રણ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Tiro+Devanagari+Sanskrit&family=Hind+Vadodara:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --maroon: #800000;
+            --gold: #D4AF37;
+            --cream: #FFFDF5;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #4A0404;
+            font-family: 'Hind Vadodara', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Entrance Overlay */
+        #entrance-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+
+        .curtain {
+            position: absolute;
+            width: 50.5%; height: 100%;
+            background: var(--maroon);
+            border: 2px solid var(--gold);
+            z-index: 1001;
+            transition: transform 1.8s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+        .curtain-left { left: 0; box-shadow: 5px 0 15px rgba(0,0,0,0.5); }
+        .curtain-right { right: 0; box-shadow: -5px 0 15px rgba(0,0,0,0.5); }
+
+        .entrance-btn {
+            z-index: 1005;
+            padding: 15px 35px;
+            background: var(--gold);
+            color: var(--maroon);
+            font-family: 'Hind Vadodara', sans-serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border: 4px double var(--maroon);
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--gold);
+            transition: 0.3s;
+        }
+
+        /* Main Invitation Content */
+        #main-content {
+            width: 100%;
+            min-height: 100vh;
+            padding: 40px 15px;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            background-color: #4A0404;
+            display: none; 
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .card {
+            background: var(--cream);
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            padding: 50px 30px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            border: 15px double var(--maroon);
+            text-align: center;
+            border-radius: 8px;
+            background-image: radial-gradient(circle at center, transparent 0%, rgba(212, 175, 55, 0.1) 100%);
+        }
+
+        .god-img-frame {
+            width: 100px; height: 100px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px;
+        }
+
+        .god-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            padding: 2px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .flower {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 50;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .diya {
+            width: 40px; height: 25px;
+            background: #cd7f32;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            margin: 20px auto;
+        }
+        .flame {
+            width: 12px; height: 20px;
+            background: linear-gradient(to top, #ff4500, #ffff00);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -18px; left: 14px;
+            animation: flicker 0.15s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .btn-location {
+            background: var(--maroon);
+            color: var(--gold);
+            padding: 12px 35px;
+            text-transform: uppercase;
+            border: 2px solid var(--gold);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-location:hover { background: #600000; }
+
+        .branding {
+            margin-top: 40px;
+            font-size: 0.7rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .shlok { 
+            font-family: 'Tiro Devanagari Sanskrit', serif;
+            font-size: 1.2rem; 
+            color: var(--maroon); 
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Entrance Screen -->
+    <div id="entrance-overlay">
+        <div class="curtain curtain-left" id="c-left"></div>
+        <button class="entrance-btn" id="ent-btn" onclick="startInvitation()">આમંત્રણ જુઓ</button>
+        <div class="curtain curtain-right" id="c-right"></div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <div class="bg-pattern"></div>
+        <div id="flower-container"></div>
+
+        <div class="card">
+            <p class="shlok">|| શ્રી ગણેશાય નમઃ ||</p>
+            <p class="text-maroon font-bold mb-4 tracking-widest text-sm">|| જય સ્વામિનારાયણ ||</p>
+            
+            <div class="flex justify-center gap-4 mb-6">
+                <div class="god-img-frame">
+                    <img src="https://share.google/SsuHn16mvkrXuFK9w" alt="Ganesha" class="god-img" onerror="this.src='https://via.placeholder.com/150?text=Ganesha'">
+                </div>
+                <div class="god-img-frame">
+                    <img src="https://via.placeholder.com/150?text=BAPS" alt="BAPS" class="god-img">
+                </div>
+            </div>
+
+            <h1 class="text-maroon text-4xl font-bold mb-4">વાસ્તુ પૂજન</h1>
+
+            <div class="text-gray-800 leading-relaxed text-md px-4 font-semibold mb-6 mt-4 text-center">
+                <p>ભગવાન શ્રી સ્વામિનારાયણની અસીમ કૃપાથી તથા કુળદેવી શ્રી વેરાઈ માતાના અને વડીલોના આશીર્વાદના ફળ સ્વરૂપે અમે નવા સ્વપ્નોના નિવાસ સ્થાને પ્રભુના પગલાં માંડવા જઈ રહ્યા છે.</p>
+                <p class="mt-4">આ શુભ પ્રસંગે અમારા ગૃહે વાસ્તુ પૂજનમાં પધારવા, આપ સૌને ભાવભીનું આમંત્રણ છે.</p>
+            </div>
+
+            <div class="border-t border-b border-yellow-200 py-6 my-6 bg-orange-50/30">
+                <div class="mb-4">
+                    <span class="text-xs uppercase text-maroon font-bold tracking-widest">તારીખ</span>
+                    <span class="block text-xl font-bold">શુક્રવાર, ૬ ફેબ્રુઆરી, ૨૦૨૬</span>
+                </div>
+                <div class="mb-2">
+                    <span class="text-xs uppercase text-maroon font-bold tracking-widest">પૂજન સમય</span>
+                    <span class="block text-xl font-bold">સવારે ૦૯:૦૦ વાગ્યે</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs uppercase text-maroon font-bold tracking-widest">મહાપ્રસાદ</span>
+                    <span class="block text-xl font-bold">બપોરે ૧૨:૦૦ વાગ્યે</span>
+                </div>
+                <div>
+                    <span class="text-xs uppercase text-maroon font-bold tracking-widest">સ્થળ</span>
+                    <span class="block text-md font-bold">વસનપુરા, ગુજરાત</span>
+                </div>
+            </div>
+
+            <div class="diya"><div class="flame"></div></div>
+
+            <div class="mt-6">
+                <p class="text-xs uppercase text-maroon font-bold tracking-widest">નિમંત્રક</p>
+                <div class="space-y-1 mt-2">
+                    <p class="text-lg font-bold tracking-wide" style="color: var(--maroon);">પટેલ રાજેન્દ્રકુમાર ચંદુભાઈ</p>
+                    <p class="text-lg font-bold tracking-wide" style="color: var(--maroon);">પટેલ રેશ્માબેન રાજેન્દ્રકુમાર</p>
+                </div>
+                <p class="text-sm text-orange-600 mt-4 font-bold italic">"અક્ષરં અહં પુરુષોત્તમ દાસોસ્મિ"</p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/vzcrGrkts83RdcyW8" target="_blank" rel="noopener noreferrer" class="btn-location">
+                લોકેશન જુઓ
+            </a>
+
+            <div class="branding">
+                Designed & Powered by <strong>Corebuild Systems</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('flower-container');
+        const flowers = ['🌸', '🌼', '🌹', '🌻', '🏵️']; 
+        
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            const startX = Math.random() * window.innerWidth;
+            const duration = Math.random() * 5 + 10; 
+            const size = Math.random() * 10 + 15;
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = startX + 'px';
+            flower.style.fontSize = size + 'px';
+            flower.style.animationDuration = duration + 's';
+            container.appendChild(flower);
+            setTimeout(() => { flower.remove(); }, duration * 1000);
+        }
+
+        function startInvitation() {
+            const music = document.getElementById('bg-music');
+            const main = document.getElementById('main-content');
+            const btn = document.getElementById('ent-btn');
+            const cLeft = document.getElementById('c-left');
+            const cRight = document.getElementById('c-right');
+            const overlay = document.getElementById('entrance-overlay');
+
+            music.play().then(() => {
+                console.log("Music started");
+            }).catch(e => {
+                console.log("Music play blocked", e);
+            });
+
+            btn.style.display = 'none';
+            cLeft.style.transform = 'translateX(-100%)';
+            cRight.style.transform = 'translateX(100%)';
+            main.style.display = 'block';
+            
+            setTimeout(() => {
+                main.style.opacity = '1';
+                overlay.style.pointerEvents = 'none'; 
+                setInterval(createFlower, 1200); 
+            }, 500);
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+
